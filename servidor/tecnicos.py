@@ -1,0 +1,79 @@
+from mysql.connector import Error, IntegrityError
+from conexao import conectar
+
+
+def cadastrar(cpf, nome, telefone):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "INSERT INTO tecnicos (cpf, nome, telefone) VALUES (%s, %s, %s)"
+    try:
+        cursor.execute(sql, (cpf, nome, telefone))
+        con.commit()
+        return cursor.lastrowid
+    except IntegrityError:
+        con.rollback()
+        raise ValueError("Este CPF já consta no banco de dados.")
+    except Error as erro:
+        con.rollback()
+        raise RuntimeError(f"Erro ao cadastrar técnico: {erro}")
+    finally:
+        cursor.close()
+        con.close()
+
+
+def listar():
+    con = conectar()
+    cursor = con.cursor()
+    sql = "SELECT id, cpf, nome, telefone FROM tecnicos ORDER BY id"
+    try:
+        cursor.execute(sql)
+        linhas = cursor.fetchall()
+        lista = []
+        for linha in linhas:
+            lista.append({
+                "id": linha[0],
+                "cpf": linha[1],
+                "nome": linha[2],
+                "telefone": linha[3],
+            })
+        return lista
+    except Error as erro:
+        raise RuntimeError(f"Erro ao listar técnicos: {erro}")
+    finally:
+        cursor.close()
+        con.close()
+
+
+def atualizar(id_tecnico, cpf, nome, telefone):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "UPDATE tecnicos SET cpf = %s, nome = %s, telefone = %s WHERE id = %s"
+    try:
+        cursor.execute(sql, (cpf, nome, telefone, id_tecnico))
+        con.commit()
+        return cursor.rowcount
+    except IntegrityError:
+        con.rollback()
+        raise ValueError("Este CPF já consta no banco de dados.")
+    except Error as erro:
+        con.rollback()
+        raise RuntimeError(f"Erro ao atualizar técnico: {erro}")
+    finally:
+        cursor.close()
+        con.close()
+
+
+def excluir(id_tecnico):
+    con = conectar()
+    cursor = con.cursor()
+    sql = "DELETE FROM tecnicos WHERE id = %s"
+    try:
+        cursor.execute(sql, (id_tecnico,))
+        con.commit()
+        return cursor.rowcount
+    except Error as erro:
+        con.rollback()
+        raise RuntimeError(f"Erro ao excluir técnico: {erro}")
+    finally:
+        cursor.close()
+        con.close()
