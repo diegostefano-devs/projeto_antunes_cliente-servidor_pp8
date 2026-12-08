@@ -6,7 +6,7 @@ CONFIG = {
     "host": 'localhost',
     "port" : 3306,
     "user" : "root",
-    "password" : "sua senha",
+    "password" : "03141116*Die",
     "database" : "assistencia_tecnica"
 }
 
@@ -19,3 +19,5 @@ def conectar():
     except Error as erro:
         print(f"Erro ao conectar ao banco de dados: {erro}")
         raise
+
+conectar()
