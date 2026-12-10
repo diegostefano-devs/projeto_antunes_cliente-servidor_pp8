@@ -6,18 +6,14 @@ CONFIG = {
     "host": 'localhost',
     "port" : 3306,
     "user" : "root",
-    "password" : "Raul.lind0",
+    "password" : "03141116*Die",
     "database" : "assistencia_tecnica"
 }
 
 def conectar():
     try: 
-        conexao = mysql.connector.connect(**CONFIG)
-        if conexao.is_connected:
-            return conexao
-        raise Error("Não foi possível estabelecer conexão.")
+        return mysql.connector.connect(**CONFIG)
     except Error as erro:
         print(f"Erro ao conectar ao banco de dados: {erro}")
         raise
 
-conectar()

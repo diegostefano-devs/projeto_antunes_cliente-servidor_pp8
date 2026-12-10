@@ -3,8 +3,8 @@ import socket
 import clientes 
 import tecnicos
 
-HOST = "127.0.0.1"
-PORTA = 5858
+HOST = "0.0.0.0"
+PORTA = 5000
 
 def iniciar_servidor():
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as servidor:
