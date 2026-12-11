@@ -12,6 +12,23 @@ def conectar(ip="127.0.0.1", porta=5000, timeout=5.0):
     leitor = sock.makefile("r", encoding="utf-8")
     return True
 
+def enviar(acao, dados=None):
+    if sock is None or leitor is None:
+        return {"ok": False, "erro": "Nao conectado ao servidor."}
+
+    pacote = {"acao": acao}
+    if dados is not None:
+        pacote["dados"] = dados
+
+    mensagem = (json.dumps(pacote, ensure_ascii=False) + "\n").encode("utf-8")
+    sock.sendall(mensagem)
+
+    resposta = leitor.readline().strip()
+    if not resposta:
+        return {"ok": False, "erro": "Servidor encerrou a conexao."}
+
+    return json.loads(resposta)
+
 def fechar():
     global sock, leitor
 
