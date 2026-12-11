@@ -15,23 +15,24 @@ def ao_clicar_conectar():
     escrever_saida(f"Tentando conectar em {ip}:{porta}...")
 
 def ao_clicar_listar():
-    escrever_saida("Enviando pedido: listar...")
+    aba_atual = abas.get()
+    escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
 
 def ao_clicar_cadastrar():
-    cliente = entrada_cliente.get()
-    escrever_saida(f"Enviando pedido: cadastrar {cliente}...")
+    aba_atual = abas.get()
+    escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
 
 def ao_clicar_atualizar():
-    id_reg = entrada_id.get()
-    escrever_saida(f"Enviando pedido: atualizar ID {id_reg}...")
+    aba_atual = abas.get()
+    escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
 
 def ao_clicar_excluir():
-    id_reg = entrada_id.get()
-    escrever_saida(f"Enviando pedido: excluir ID {id_reg}...")    
+    aba_atual = abas.get()
+    escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
 
 janela = ctk.CTk()
 janela.title("Clientes - Sistema Cliente-Servidor")
-janela.geometry("700x520")
+janela.geometry("700x700")
 
 
 frame_conexao = ctk.CTkFrame(janela)
@@ -49,29 +50,70 @@ btn_conectar = ctk.CTkButton(frame_conexao, text="Conectar", command=ao_clicar_c
 btn_conectar.pack(side="left", padx=12, pady=10)
 
 
-frame_dados = ctk.CTkFrame(janela)
-frame_dados.pack(fill="x", padx=12, pady=6)
-frame_dados.grid_columnconfigure(1, weight=1) 
+abas = ctk.CTkTabview(janela, height=285)
+abas.pack(fill="x", padx=12, pady=6)
 
-ctk.CTkLabel(frame_dados, text="ID:").grid(row=0, column=0, sticky="e", padx=10, pady=5)
-entrada_id = ctk.CTkEntry(frame_dados, placeholder_text="Apenas para Atualizar/Excluir")
-entrada_id.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=5)
+aba_clientes = abas.add("Clientes")
+aba_tecnicos = abas.add("Técnicos")
+aba_pecas = abas.add("Peças")
 
-ctk.CTkLabel(frame_dados, text="Cliente:").grid(row=1, column=0, sticky="e", padx=10, pady=5)
-entrada_cliente = ctk.CTkEntry(frame_dados, placeholder_text="Nome do cliente")
-entrada_cliente.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=5)
+aba_clientes.grid_columnconfigure(1, weight=1)
 
-ctk.CTkLabel(frame_dados, text="Serviço:").grid(row=2, column=0, sticky="e", padx=10, pady=5)
-entrada_servico = ctk.CTkEntry(frame_dados, placeholder_text="Ex: Troca de tela")
-entrada_servico.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=5)
+ctk.CTkLabel(aba_clientes, text="ID:").grid(row=0, column=0, sticky="e", padx=10, pady=4)
+ent_cli_id = ctk.CTkEntry(aba_clientes, placeholder_text="Automático no cadastro (use para Listar ID/Atualizar/Excluir)")
+ent_cli_id.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=4)
 
-ctk.CTkLabel(frame_dados, text="Data:").grid(row=3, column=0, sticky="e", padx=10, pady=5)
-entrada_data = ctk.CTkEntry(frame_dados, placeholder_text="DD/MM")
-entrada_data.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=5)
+ctk.CTkLabel(aba_clientes, text="Nome:").grid(row=1, column=0, sticky="e", padx=10, pady=4)
+ent_cli_nome = ctk.CTkEntry(aba_clientes, placeholder_text="Nome do cliente")
+ent_cli_nome.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=4)
 
-ctk.CTkLabel(frame_dados, text="Hora:").grid(row=4, column=0, sticky="e", padx=10, pady=5)
-entrada_hora = ctk.CTkEntry(frame_dados, placeholder_text="HH:MM")
-entrada_hora.grid(row=4, column=1, sticky="ew", padx=(0, 10), pady=5)
+ctk.CTkLabel(aba_clientes, text="Telefone:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
+ent_cli_tel = ctk.CTkEntry(aba_clientes, placeholder_text="(00) 00000-0000")
+ent_cli_tel.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+aba_tecnicos.grid_columnconfigure(1, weight=1)
+
+ctk.CTkLabel(aba_tecnicos, text="ID:").grid(row=0, column=0, sticky="e", padx=10, pady=4)
+ent_tec_id = ctk.CTkEntry(aba_tecnicos, placeholder_text="Automático no cadastro (use para Listar ID/Atualizar/Excluir)")
+ent_tec_id.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_tecnicos, text="Nome:").grid(row=1, column=0, sticky="e", padx=10, pady=4)
+ent_tec_nome = ctk.CTkEntry(aba_tecnicos, placeholder_text="Nome do técnico")
+ent_tec_nome.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_tecnicos, text="CPF:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
+ent_tec_cpf = ctk.CTkEntry(aba_tecnicos, placeholder_text="000.000.000-00")
+ent_tec_cpf.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_tecnicos, text="Telefone:").grid(row=3, column=0, sticky="e", padx=10, pady=4)
+ent_tec_tel = ctk.CTkEntry(aba_tecnicos, placeholder_text="(00) 00000-0000")
+ent_tec_tel.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+aba_pecas.grid_columnconfigure(1, weight=1)
+
+ctk.CTkLabel(aba_pecas, text="ID:").grid(row=0, column=0, sticky="e", padx=10, pady=4)
+ent_pec_id = ctk.CTkEntry(aba_pecas, placeholder_text="Automático no cadastro (use para Listar ID/Atualizar/Excluir)")
+ent_pec_id.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_pecas, text="Peça:").grid(row=1, column=0, sticky="e", padx=10, pady=4)
+ent_pec_nome = ctk.CTkEntry(aba_pecas, placeholder_text="Nome da peça")
+ent_pec_nome.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_pecas, text="Categoria:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
+ent_pec_categoria = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: Tela, Bateria, Placa...")
+ent_pec_categoria.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_pecas, text="Estado:").grid(row=3, column=0, sticky="e", padx=10, pady=4)
+ent_pec_estado = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: Nova, Usada, Defeito...")
+ent_pec_estado.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_pecas, text="Quantidade:").grid(row=4, column=0, sticky="e", padx=10, pady=4)
+ent_pec_qtd = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: 10")
+ent_pec_qtd.grid(row=4, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_pecas, text="Preço (R$):").grid(row=5, column=0, sticky="e", padx=10, pady=4)
+ent_pec_preco = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: 150.00")
+ent_pec_preco.grid(row=5, column=1, sticky="ew", padx=(0, 10), pady=4)
 
 
 frame_botoes = ctk.CTkFrame(janela, fg_color="transparent")
