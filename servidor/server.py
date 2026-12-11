@@ -23,12 +23,18 @@ def iniciar_servidor():
                     linha = linha.strip()
                     if not linha:
                         continue
-                    requisicao = json.loads(linha)
-                    resposta = processar_requisicao(requisicao)
+                    try:
+                        requisicao = json.loads(linha)
+                        resposta = processar_requisicao(requisicao)
+                    except json.JSONDecodeError:
+                        resposta = {"ok": False, "erro": "JSON inválido"}
                     escrita.write(json.dumps(resposta, ensure_ascii=False) + "\n")
                     escrita.flush()
 
 def processar_requisicao(requisicao: dict) -> dict:
+    if not isinstance(requisicao, dict):
+        return{"ok": False, "erro": "O pedido precisa ser um objeto JSON."}
+    
     acao = requisicao.get("acao")
     dados = requisicao.get("dados") or {}
     try:
