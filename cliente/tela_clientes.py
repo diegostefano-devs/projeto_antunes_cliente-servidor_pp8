@@ -14,6 +14,21 @@ def ao_clicar_conectar():
     porta = entrada_porta.get()
     escrever_saida(f"Tentando conectar em {ip}:{porta}...")
 
+def ao_clicar_listar():
+    escrever_saida("Enviando pedido: listar...")
+
+def ao_clicar_cadastrar():
+    cliente = entrada_cliente.get()
+    escrever_saida(f"Enviando pedido: cadastrar {cliente}...")
+
+def ao_clicar_atualizar():
+    id_reg = entrada_id.get()
+    escrever_saida(f"Enviando pedido: atualizar ID {id_reg}...")
+
+def ao_clicar_excluir():
+    id_reg = entrada_id.get()
+    escrever_saida(f"Enviando pedido: excluir ID {id_reg}...")    
+
 janela = ctk.CTk()
 janela.title("Clientes - Sistema Cliente-Servidor")
 janela.geometry("700x520")
@@ -62,16 +77,16 @@ entrada_hora.grid(row=4, column=1, sticky="ew", padx=(0, 10), pady=5)
 frame_botoes = ctk.CTkFrame(janela, fg_color="transparent")
 frame_botoes.pack(fill="x", padx=12, pady=6)
 
-btn_listar = ctk.CTkButton(frame_botoes, text="Listar")
+btn_listar = ctk.CTkButton(frame_botoes, text="Listar", command=ao_clicar_listar)
 btn_listar.pack(side="left", padx=(0, 6), expand=True, fill="x")
 
-btn_cadastrar = ctk.CTkButton(frame_botoes, text="Cadastrar")
+btn_cadastrar = ctk.CTkButton(frame_botoes, text="Cadastrar", command=ao_clicar_cadastrar)
 btn_cadastrar.pack(side="left", padx=6, expand=True, fill="x")
 
-btn_atualizar = ctk.CTkButton(frame_botoes, text="Atualizar")
+btn_atualizar = ctk.CTkButton(frame_botoes, text="Atualizar", command=ao_clicar_atualizar)
 btn_atualizar.pack(side="left", padx=6, expand=True, fill="x")
 
-btn_excluir = ctk.CTkButton(frame_botoes, text="Excluir", fg_color="#D9534F", hover_color="#C9302C")
+btn_excluir = ctk.CTkButton(frame_botoes, text="Excluir", fg_color="#D9534F", hover_color="#C9302C", command=ao_clicar_excluir)
 btn_excluir.pack(side="left", padx=(6, 0), expand=True, fill="x")
 
 
