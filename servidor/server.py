@@ -2,6 +2,7 @@ import json
 import socket
 import clientes 
 import tecnicos
+import pecas
 
 HOST = "0.0.0.0"
 PORTA = 5000
@@ -76,6 +77,34 @@ def processar_requisicao(requisicao: dict) -> dict:
         if acao == "excluir_tecnico":
             linhas = tecnicos.excluir(dados["id"])
             return {"ok": True, "resultado": {"linhas_excluidas": linhas}}
+
+        if acao == "cadastrar_peca":
+            novo_id = pecas.cadastrar(
+                dados["nome"],
+                dados["categoria"],
+                dados["quantidade"],
+                dados["estado"],
+                dados["preco"],
+            )
+            return {"ok": True, "resultado": {"id" : novo_id}}
+
+        if acao == "listar_pecas":
+            return {"ok": True, "resultado": pecas.listar()}
+
+        if acao == "atualizar_peca":
+            linhas = pecas.atualizar(
+                dados["id"],
+                dados["nome"],
+                dados["categoria"],
+                dados["quantidade"],
+                dados["estado"],
+                dados["preco"],
+            )
+            return {"ok": True, "resultado": {"linhas_atualizadas": linhas}}
+
+        if acao == "excluir_peca":
+            linhas = pecas.excluir(dados["id"])
+            return {"ok" : True, "resultado" : {"linhas_excluidas" : linhas}}
 
         return {"ok": False, "erro": f"Ação desconhecida: {acao}"}
 
