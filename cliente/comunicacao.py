@@ -4,6 +4,13 @@ import socket
 sock = None
 leitor = None
 
+def conectar(ip="127.0.0.1", porta=5000, timeout=5.0):
+    global sock, leitor
+    fechar()
+    novo_sock = socket.create_connection((ip, int(porta)), timeout=timeout)
+    sock = novo_sock
+    leitor = sock.makefile("r", encoding="utf-8")
+    return True
 
 def fechar():
     global sock, leitor
