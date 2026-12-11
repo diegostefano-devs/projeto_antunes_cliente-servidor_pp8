@@ -23,6 +23,7 @@ def iniciar_servidor():
                     linha = linha.strip()
                     if not linha:
                         continue
+                    print(f"Pedido recebido de {endereco[0]}: {linha}")
                     try:
                         requisicao = json.loads(linha)
                         resposta = processar_requisicao(requisicao)
