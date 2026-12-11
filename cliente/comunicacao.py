@@ -52,3 +52,70 @@ def fechar():
 
     sock = None
     leitor = None
+
+def listar_clientes():
+    return enviar("listar_clientes")
+
+
+def cadastrar_cliente(nome, telefone):
+    dados = {"nome": nome, "telefone": telefone}
+    return enviar("cadastrar_cliente", dados)
+
+
+def atualizar_cliente(id_cliente, nome, telefone):
+    dados = {"id": id_cliente, "nome": nome, "telefone": telefone}
+    return enviar("atualizar_cliente", dados)
+
+
+def excluir_cliente(id_cliente):
+    dados = {"id": id_cliente}
+    return enviar("excluir_cliente", dados)
+
+
+def listar_tecnicos():
+    return enviar("listar_tecnicos")
+
+
+def cadastrar_tecnico(nome, cpf, telefone):
+    dados = {"nome": nome, "cpf": cpf, "telefone": telefone}
+    return enviar("cadastrar_tecnico", dados)
+
+
+def atualizar_tecnico(id_tecnico, nome, cpf, telefone):
+    dados = {"id": id_tecnico, "nome": nome, "cpf": cpf, "telefone": telefone}
+    return enviar("atualizar_tecnico", dados)
+
+
+def excluir_tecnico(id_tecnico):
+    dados = {"id": id_tecnico}
+    return enviar("excluir_tecnico", dados)
+
+
+def listar_pecas():
+    return enviar("listar_pecas")
+
+
+def cadastrar_peca(nome, categoria, estado, quantidade):
+    dados = {
+        "nome": nome,
+        "categoria": categoria,
+        "estado": estado,
+        "quantidade": quantidade,
+    }
+    return enviar("cadastrar_peca", dados)
+
+
+def atualizar_peca(id_peca, nome, categoria, estado, quantidade):
+    dados = {
+        "id": id_peca,
+        "nome": nome,
+        "categoria": categoria,
+        "estado": estado,
+        "quantidade": quantidade,
+    }
+    return enviar("atualizar_peca", dados)
+
+
+def excluir_peca(id_peca):
+    dados = {"id": id_peca}
+    return enviar("excluir_peca", dados)
