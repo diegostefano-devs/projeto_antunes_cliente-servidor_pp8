@@ -33,6 +33,48 @@ entrada_porta.pack(side="left", padx=4, pady=10)
 btn_conectar = ctk.CTkButton(frame_conexao, text="Conectar", command=ao_clicar_conectar)
 btn_conectar.pack(side="left", padx=12, pady=10)
 
+
+frame_dados = ctk.CTkFrame(janela)
+frame_dados.pack(fill="x", padx=12, pady=6)
+frame_dados.grid_columnconfigure(1, weight=1) 
+
+ctk.CTkLabel(frame_dados, text="ID:").grid(row=0, column=0, sticky="e", padx=10, pady=5)
+entrada_id = ctk.CTkEntry(frame_dados, placeholder_text="Apenas para Atualizar/Excluir")
+entrada_id.grid(row=0, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+ctk.CTkLabel(frame_dados, text="Cliente:").grid(row=1, column=0, sticky="e", padx=10, pady=5)
+entrada_cliente = ctk.CTkEntry(frame_dados, placeholder_text="Nome do cliente")
+entrada_cliente.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+ctk.CTkLabel(frame_dados, text="Serviço:").grid(row=2, column=0, sticky="e", padx=10, pady=5)
+entrada_servico = ctk.CTkEntry(frame_dados, placeholder_text="Ex: Troca de tela")
+entrada_servico.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+ctk.CTkLabel(frame_dados, text="Data:").grid(row=3, column=0, sticky="e", padx=10, pady=5)
+entrada_data = ctk.CTkEntry(frame_dados, placeholder_text="DD/MM")
+entrada_data.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+ctk.CTkLabel(frame_dados, text="Hora:").grid(row=4, column=0, sticky="e", padx=10, pady=5)
+entrada_hora = ctk.CTkEntry(frame_dados, placeholder_text="HH:MM")
+entrada_hora.grid(row=4, column=1, sticky="ew", padx=(0, 10), pady=5)
+
+
+frame_botoes = ctk.CTkFrame(janela, fg_color="transparent")
+frame_botoes.pack(fill="x", padx=12, pady=6)
+
+btn_listar = ctk.CTkButton(frame_botoes, text="Listar")
+btn_listar.pack(side="left", padx=(0, 6), expand=True, fill="x")
+
+btn_cadastrar = ctk.CTkButton(frame_botoes, text="Cadastrar")
+btn_cadastrar.pack(side="left", padx=6, expand=True, fill="x")
+
+btn_atualizar = ctk.CTkButton(frame_botoes, text="Atualizar")
+btn_atualizar.pack(side="left", padx=6, expand=True, fill="x")
+
+btn_excluir = ctk.CTkButton(frame_botoes, text="Excluir", fg_color="#D9534F", hover_color="#C9302C")
+btn_excluir.pack(side="left", padx=(6, 0), expand=True, fill="x")
+
+
 ctk.CTkLabel(janela, text="Mensagens e registros:", anchor="w").pack(fill="x", padx=14, pady=(12, 2))
 caixa_saida = ctk.CTkTextbox(janela, height=220)
 caixa_saida.pack(fill="both", expand=True, padx=12, pady=(0, 12))
