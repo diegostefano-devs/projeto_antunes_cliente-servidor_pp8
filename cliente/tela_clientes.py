@@ -4,10 +4,39 @@ import comunicacao
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("green")
 
+
+def formatar_resposta(resposta):
+    if not isinstance(resposta, dict):
+        return str(resposta)
+
+    if not resposta.get("ok"):
+        return f"ERRO: {resposta.get('erro', 'Erro desconhecido')}"
+
+    resultado = resposta.get("resultado")
+
+    if isinstance(resultado, list):
+        if not resultado:
+            return "OK — Nenhum registro encontrado."
+        linhas = [f"OK — {len(resultado)} registro(s) encontrado(s):\n"]
+        for item in resultado:
+            detalhes = " | ".join(f"{chave}: {valor}" for chave, valor in item.items())
+            linhas.append(f"• {detalhes}\n")
+        return "\n".join(linhas).strip()
+
+    if isinstance(resultado, dict):
+        linhas = ["OK — Operação concluída:\n"]
+        for chave, valor in resultado.items():
+            linhas.append(f"• {chave}: {valor}")
+        return "\n".join(linhas)
+
+    return f"OK — {resultado}"
+
+
 def escrever_saida(texto):
     caixa_saida.delete("1.0", "end")
-    caixa_saida.insert("end", texto + "\n")
+    caixa_saida.insert("end", texto + "\n\n")
     caixa_saida.see("end")
+
 
 def ao_clicar_conectar():
     ip = entrada_ip.get().strip() or "127.0.0.1"
@@ -21,25 +50,27 @@ def ao_clicar_conectar():
 
     ok, mensagem = comunicacao.conectar(ip, porta)
     escrever_saida(mensagem)
-    
+
+
 def ao_clicar_listar():
     aba_atual = abas.get()
     if aba_atual == "Clientes":
         id_cli = ent_cli_id.get().strip()
         resposta = comunicacao.listar_clientes(id_cli)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Técnicos":
         id_tec = ent_tec_id.get().strip()
         resposta = comunicacao.listar_tecnicos(id_tec)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Peças":
         id_pec = ent_pec_id.get().strip()
         resposta = comunicacao.listar_pecas(id_pec)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
+
 
 def ao_clicar_cadastrar():
     aba_atual = abas.get()
@@ -51,7 +82,7 @@ def ao_clicar_cadastrar():
             escrever_saida("Preencha Nome, CPF e Telefone para cadastrar o cliente.")
             return
         resposta = comunicacao.cadastrar_cliente(nome, cpf, telefone)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Técnicos":
         nome = ent_tec_nome.get().strip()
@@ -61,7 +92,7 @@ def ao_clicar_cadastrar():
             escrever_saida("Preencha Nome, CPF e Telefone para cadastrar o técnico.")
             return
         resposta = comunicacao.cadastrar_tecnico(nome, cpf, telefone)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Peças":
         nome = ent_pec_nome.get().strip()
@@ -73,9 +104,10 @@ def ao_clicar_cadastrar():
             escrever_saida("Preencha Peça, Categoria, Estado, Quantidade e Preço para cadastrar.")
             return
         resposta = comunicacao.cadastrar_peca(nome, categoria, estado, quantidade, preco)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
+
 
 def ao_clicar_atualizar():
     aba_atual = abas.get()
@@ -88,7 +120,7 @@ def ao_clicar_atualizar():
             escrever_saida("Preencha ID, Nome, CPF e Telefone para atualizar o cliente.")
             return
         resposta = comunicacao.atualizar_cliente(id_cli, nome, cpf, telefone)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Técnicos":
         id_tec = ent_tec_id.get().strip()
@@ -99,7 +131,7 @@ def ao_clicar_atualizar():
             escrever_saida("Preencha ID, Nome, CPF e Telefone para atualizar o técnico.")
             return
         resposta = comunicacao.atualizar_tecnico(id_tec, nome, cpf, telefone)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Peças":
         id_pec = ent_pec_id.get().strip()
@@ -112,9 +144,10 @@ def ao_clicar_atualizar():
             escrever_saida("Preencha ID, Peça, Categoria, Estado, Quantidade e Preço para atualizar.")
             return
         resposta = comunicacao.atualizar_peca(id_pec, nome, categoria, estado, quantidade, preco)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
+
 
 def ao_clicar_excluir():
     aba_atual = abas.get()
@@ -124,7 +157,7 @@ def ao_clicar_excluir():
             escrever_saida("Informe o ID do cliente para excluir.")
             return
         resposta = comunicacao.excluir_cliente(id_cli)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Técnicos":
         id_tec = ent_tec_id.get().strip()
@@ -132,7 +165,7 @@ def ao_clicar_excluir():
             escrever_saida("Informe o ID do técnico para excluir.")
             return
         resposta = comunicacao.excluir_tecnico(id_tec)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     if aba_atual == "Peças":
         id_pec = ent_pec_id.get().strip()
@@ -140,13 +173,15 @@ def ao_clicar_excluir():
             escrever_saida("Informe o ID da peça para excluir.")
             return
         resposta = comunicacao.excluir_peca(id_pec)
-        escrever_saida(str(resposta))
+        escrever_saida(formatar_resposta(resposta))
         return
     escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
+
+
 janela = ctk.CTk()
 janela.title("Clientes - Sistema Cliente-Servidor")
 janela.geometry("700x700")
-    
+
 frame_conexao = ctk.CTkFrame(janela)
 frame_conexao.pack(fill="x", padx=12, pady=(12, 6))
 
