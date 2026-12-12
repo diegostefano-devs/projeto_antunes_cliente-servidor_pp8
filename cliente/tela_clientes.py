@@ -29,6 +29,11 @@ def ao_clicar_listar():
         resposta = comunicacao.listar_clientes(id_cli)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Técnicos":
+        id_tec = ent_tec_id.get().strip()
+        resposta = comunicacao.listar_tecnicos(id_tec)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
 
 
@@ -41,6 +46,16 @@ def ao_clicar_cadastrar():
             escrever_saida("Preencha Nome e Telefone para cadastrar o cliente.")
             return
         resposta = comunicacao.cadastrar_cliente(nome, telefone)
+        escrever_saida(str(resposta))
+        return
+    if aba_atual == "Técnicos":
+        nome = ent_tec_nome.get().strip()
+        cpf = ent_tec_cpf.get().strip()
+        telefone = ent_tec_tel.get().strip()
+        if not nome or not cpf or not telefone:
+            escrever_saida("Preencha Nome, CPF e Telefone para cadastrar o técnico.")
+            return
+        resposta = comunicacao.cadastrar_tecnico(nome, cpf, telefone)
         escrever_saida(str(resposta))
         return
     escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
@@ -58,6 +73,17 @@ def ao_clicar_atualizar():
         resposta = comunicacao.atualizar_cliente(id_cli, nome, telefone)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Técnicos":
+        id_tec = ent_tec_id.get().strip()
+        nome = ent_tec_nome.get().strip()
+        cpf = ent_tec_cpf.get().strip()
+        telefone = ent_tec_tel.get().strip()
+        if not id_tec or not nome or not cpf or not telefone:
+            escrever_saida("Preencha ID, Nome, CPF e Telefone para atualizar o técnico.")
+            return
+        resposta = comunicacao.atualizar_tecnico(id_tec, nome, cpf, telefone)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
 
 
@@ -71,13 +97,16 @@ def ao_clicar_excluir():
         resposta = comunicacao.excluir_cliente(id_cli)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Técnicos":
+        id_tec = ent_tec_id.get().strip()
+        if not id_tec:
+            escrever_saida("Informe o ID do técnico para excluir.")
+            return
+        resposta = comunicacao.excluir_tecnico(id_tec)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
-
-janela = ctk.CTk()
-janela.title("Clientes - Sistema Cliente-Servidor")
-janela.geometry("700x700")
-
-
+    
 frame_conexao = ctk.CTkFrame(janela)
 frame_conexao.pack(fill="x", padx=12, pady=(12, 6))
 
