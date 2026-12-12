@@ -24,18 +24,53 @@ def ao_clicar_conectar():
     
 def ao_clicar_listar():
     aba_atual = abas.get()
+    if aba_atual == "Clientes":
+        id_cli = ent_cli_id.get().strip()
+        resposta = comunicacao.listar_clientes(id_cli)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
+
 
 def ao_clicar_cadastrar():
     aba_atual = abas.get()
+    if aba_atual == "Clientes":
+        nome = ent_cli_nome.get().strip()
+        telefone = ent_cli_tel.get().strip()
+        if not nome or not telefone:
+            escrever_saida("Preencha Nome e Telefone para cadastrar o cliente.")
+            return
+        resposta = comunicacao.cadastrar_cliente(nome, telefone)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
+
 
 def ao_clicar_atualizar():
     aba_atual = abas.get()
+    if aba_atual == "Clientes":
+        id_cli = ent_cli_id.get().strip()
+        nome = ent_cli_nome.get().strip()
+        telefone = ent_cli_tel.get().strip()
+        if not id_cli or not nome or not telefone:
+            escrever_saida("Preencha ID, Nome e Telefone para atualizar o cliente.")
+            return
+        resposta = comunicacao.atualizar_cliente(id_cli, nome, telefone)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
+
 
 def ao_clicar_excluir():
     aba_atual = abas.get()
+    if aba_atual == "Clientes":
+        id_cli = ent_cli_id.get().strip()
+        if not id_cli:
+            escrever_saida("Informe o ID do cliente para excluir.")
+            return
+        resposta = comunicacao.excluir_cliente(id_cli)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
 
 janela = ctk.CTk()
