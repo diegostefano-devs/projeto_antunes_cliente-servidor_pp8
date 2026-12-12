@@ -62,17 +62,17 @@ def fechar():
 
 def listar_clientes(id_cliente=""):
     if id_cliente:
-        return enviar("listar_clientes", {"id": id_cliente})
-    return enviar("listar_clientes")
+        return enviar("listar_cliente", {"id": id_cliente})
+    return enviar("listar_cliente")
 
 
-def cadastrar_cliente(nome, telefone):
-    dados = {"nome": nome, "telefone": telefone}
+def cadastrar_cliente(nome, cpf, telefone):
+    dados = {"nome": nome, "cpf": cpf, "telefone": telefone}
     return enviar("cadastrar_cliente", dados)
 
 
-def atualizar_cliente(id_cliente, nome, telefone):
-    dados = {"id": id_cliente, "nome": nome, "telefone": telefone}
+def atualizar_cliente(id_cliente, nome, cpf, telefone):
+    dados = {"id": id_cliente, "nome": nome, "cpf": cpf, "telefone": telefone}
     return enviar("atualizar_cliente", dados)
 
 

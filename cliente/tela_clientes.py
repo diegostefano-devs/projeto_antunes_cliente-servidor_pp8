@@ -1,5 +1,5 @@
 import customtkinter as ctk
-from cliente import comunicacao
+import comunicacao
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("green")
@@ -41,16 +41,16 @@ def ao_clicar_listar():
         return
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
 
-
 def ao_clicar_cadastrar():
     aba_atual = abas.get()
     if aba_atual == "Clientes":
         nome = ent_cli_nome.get().strip()
+        cpf = ent_cli_cpf.get().strip()
         telefone = ent_cli_tel.get().strip()
-        if not nome or not telefone:
-            escrever_saida("Preencha Nome e Telefone para cadastrar o cliente.")
+        if not nome or not cpf or not telefone:
+            escrever_saida("Preencha Nome, CPF e Telefone para cadastrar o cliente.")
             return
-        resposta = comunicacao.cadastrar_cliente(nome, telefone)
+        resposta = comunicacao.cadastrar_cliente(nome, cpf, telefone)
         escrever_saida(str(resposta))
         return
     if aba_atual == "Técnicos":
@@ -77,17 +77,17 @@ def ao_clicar_cadastrar():
         return
     escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
 
-
 def ao_clicar_atualizar():
     aba_atual = abas.get()
     if aba_atual == "Clientes":
         id_cli = ent_cli_id.get().strip()
         nome = ent_cli_nome.get().strip()
+        cpf = ent_cli_cpf.get().strip()
         telefone = ent_cli_tel.get().strip()
-        if not id_cli or not nome or not telefone:
-            escrever_saida("Preencha ID, Nome e Telefone para atualizar o cliente.")
+        if not id_cli or not nome or not cpf or not telefone:
+            escrever_saida("Preencha ID, Nome, CPF e Telefone para atualizar o cliente.")
             return
-        resposta = comunicacao.atualizar_cliente(id_cli, nome, telefone)
+        resposta = comunicacao.atualizar_cliente(id_cli, nome, cpf, telefone)
         escrever_saida(str(resposta))
         return
     if aba_atual == "Técnicos":
@@ -116,7 +116,6 @@ def ao_clicar_atualizar():
         return
     escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
 
-
 def ao_clicar_excluir():
     aba_atual = abas.get()
     if aba_atual == "Clientes":
@@ -144,7 +143,6 @@ def ao_clicar_excluir():
         escrever_saida(str(resposta))
         return
     escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
-   
 janela = ctk.CTk()
 janela.title("Clientes - Sistema Cliente-Servidor")
 janela.geometry("700x700")
@@ -163,7 +161,6 @@ entrada_porta.pack(side="left", padx=4, pady=10)
 btn_conectar = ctk.CTkButton(frame_conexao, text="Conectar", command=ao_clicar_conectar)
 btn_conectar.pack(side="left", padx=12, pady=10)
 
-
 abas = ctk.CTkTabview(janela, height=285)
 abas.pack(fill="x", padx=12, pady=6)
 
@@ -181,9 +178,13 @@ ctk.CTkLabel(aba_clientes, text="Nome:").grid(row=1, column=0, sticky="e", padx=
 ent_cli_nome = ctk.CTkEntry(aba_clientes, placeholder_text="Nome do cliente")
 ent_cli_nome.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=4)
 
-ctk.CTkLabel(aba_clientes, text="Telefone:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
+ctk.CTkLabel(aba_clientes, text="CPF:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
+ent_cli_cpf = ctk.CTkEntry(aba_clientes, placeholder_text="000.000.000-00")
+ent_cli_cpf.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
+
+ctk.CTkLabel(aba_clientes, text="Telefone:").grid(row=3, column=0, sticky="e", padx=10, pady=4)
 ent_cli_tel = ctk.CTkEntry(aba_clientes, placeholder_text="(00) 00000-0000")
-ent_cli_tel.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
+ent_cli_tel.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=4)
 
 aba_tecnicos.grid_columnconfigure(1, weight=1)
 
@@ -214,40 +215,30 @@ ent_pec_nome = ctk.CTkEntry(aba_pecas, placeholder_text="Nome da peça")
 ent_pec_nome.grid(row=1, column=1, sticky="ew", padx=(0, 10), pady=4)
 
 ctk.CTkLabel(aba_pecas, text="Categoria:").grid(row=2, column=0, sticky="e", padx=10, pady=4)
-ent_pec_categoria = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: Tela, Bateria, Placa...")
+ent_pec_categoria = ctk.CTkEntry(aba_pecas, placeholder_text="Categoria")
 ent_pec_categoria.grid(row=2, column=1, sticky="ew", padx=(0, 10), pady=4)
 
 ctk.CTkLabel(aba_pecas, text="Estado:").grid(row=3, column=0, sticky="e", padx=10, pady=4)
-ent_pec_estado = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: Nova, Usada, Defeito...")
+ent_pec_estado = ctk.CTkEntry(aba_pecas, placeholder_text="Novo / Usado")
 ent_pec_estado.grid(row=3, column=1, sticky="ew", padx=(0, 10), pady=4)
 
 ctk.CTkLabel(aba_pecas, text="Quantidade:").grid(row=4, column=0, sticky="e", padx=10, pady=4)
-ent_pec_qtd = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: 10")
+ent_pec_qtd = ctk.CTkEntry(aba_pecas, placeholder_text="0")
 ent_pec_qtd.grid(row=4, column=1, sticky="ew", padx=(0, 10), pady=4)
 
-ctk.CTkLabel(aba_pecas, text="Preço (R$):").grid(row=5, column=0, sticky="e", padx=10, pady=4)
-ent_pec_preco = ctk.CTkEntry(aba_pecas, placeholder_text="Ex: 150.00")
+ctk.CTkLabel(aba_pecas, text="Preço:").grid(row=5, column=0, sticky="e", padx=10, pady=4)
+ent_pec_preco = ctk.CTkEntry(aba_pecas, placeholder_text="0.00")
 ent_pec_preco.grid(row=5, column=1, sticky="ew", padx=(0, 10), pady=4)
 
-
-frame_botoes = ctk.CTkFrame(janela, fg_color="transparent")
+frame_botoes = ctk.CTkFrame(janela)
 frame_botoes.pack(fill="x", padx=12, pady=6)
 
-btn_listar = ctk.CTkButton(frame_botoes, text="Listar", command=ao_clicar_listar)
-btn_listar.pack(side="left", padx=(0, 6), expand=True, fill="x")
+ctk.CTkButton(frame_botoes, text="Listar", command=ao_clicar_listar).pack(side="left", expand=True, padx=5, pady=10)
+ctk.CTkButton(frame_botoes, text="Cadastrar", command=ao_clicar_cadastrar).pack(side="left", expand=True, padx=5, pady=10)
+ctk.CTkButton(frame_botoes, text="Atualizar", command=ao_clicar_atualizar).pack(side="left", expand=True, padx=5, pady=10)
+ctk.CTkButton(frame_botoes, text="Excluir", command=ao_clicar_excluir, fg_color="#a83232", hover_color="#802222").pack(side="left", expand=True, padx=5, pady=10)
 
-btn_cadastrar = ctk.CTkButton(frame_botoes, text="Cadastrar", command=ao_clicar_cadastrar)
-btn_cadastrar.pack(side="left", padx=6, expand=True, fill="x")
-
-btn_atualizar = ctk.CTkButton(frame_botoes, text="Atualizar", command=ao_clicar_atualizar)
-btn_atualizar.pack(side="left", padx=6, expand=True, fill="x")
-
-btn_excluir = ctk.CTkButton(frame_botoes, text="Excluir", fg_color="#D9534F", hover_color="#C9302C", command=ao_clicar_excluir)
-btn_excluir.pack(side="left", padx=(6, 0), expand=True, fill="x")
-
-
-ctk.CTkLabel(janela, text="Mensagens e registros:", anchor="w").pack(fill="x", padx=14, pady=(12, 2))
-caixa_saida = ctk.CTkTextbox(janela, height=220)
-caixa_saida.pack(fill="both", expand=True, padx=12, pady=(0, 12))
+caixa_saida = ctk.CTkTextbox(janela)
+caixa_saida.pack(fill="both", expand=True, padx=12, pady=(6, 12))
 
 janela.mainloop()
