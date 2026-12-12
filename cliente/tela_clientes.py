@@ -34,6 +34,11 @@ def ao_clicar_listar():
         resposta = comunicacao.listar_tecnicos(id_tec)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Peças":
+        id_pec = ent_pec_id.get().strip()
+        resposta = comunicacao.listar_pecas(id_pec)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
 
 
@@ -56,6 +61,18 @@ def ao_clicar_cadastrar():
             escrever_saida("Preencha Nome, CPF e Telefone para cadastrar o técnico.")
             return
         resposta = comunicacao.cadastrar_tecnico(nome, cpf, telefone)
+        escrever_saida(str(resposta))
+        return
+    if aba_atual == "Peças":
+        nome = ent_pec_nome.get().strip()
+        categoria = ent_pec_categoria.get().strip()
+        estado = ent_pec_estado.get().strip()
+        quantidade = ent_pec_qtd.get().strip()
+        preco = ent_pec_preco.get().strip()
+        if not nome or not categoria or not estado or not quantidade or not preco:
+            escrever_saida("Preencha Peça, Categoria, Estado, Quantidade e Preço para cadastrar.")
+            return
+        resposta = comunicacao.cadastrar_peca(nome, categoria, estado, quantidade, preco)
         escrever_saida(str(resposta))
         return
     escrever_saida(f"Enviando pedido: cadastrar em {aba_atual}...")
@@ -84,6 +101,19 @@ def ao_clicar_atualizar():
         resposta = comunicacao.atualizar_tecnico(id_tec, nome, cpf, telefone)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Peças":
+        id_pec = ent_pec_id.get().strip()
+        nome = ent_pec_nome.get().strip()
+        categoria = ent_pec_categoria.get().strip()
+        estado = ent_pec_estado.get().strip()
+        quantidade = ent_pec_qtd.get().strip()
+        preco = ent_pec_preco.get().strip()
+        if not id_pec or not nome or not categoria or not estado or not quantidade or not preco:
+            escrever_saida("Preencha ID, Peça, Categoria, Estado, Quantidade e Preço para atualizar.")
+            return
+        resposta = comunicacao.atualizar_peca(id_pec, nome, categoria, estado, quantidade, preco)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: atualizar em {aba_atual}...")
 
 
@@ -105,7 +135,19 @@ def ao_clicar_excluir():
         resposta = comunicacao.excluir_tecnico(id_tec)
         escrever_saida(str(resposta))
         return
+    if aba_atual == "Peças":
+        id_pec = ent_pec_id.get().strip()
+        if not id_pec:
+            escrever_saida("Informe o ID da peça para excluir.")
+            return
+        resposta = comunicacao.excluir_peca(id_pec)
+        escrever_saida(str(resposta))
+        return
     escrever_saida(f"Enviando pedido: excluir em {aba_atual}...")
+   
+janela = ctk.CTk()
+janela.title("Clientes - Sistema Cliente-Servidor")
+janela.geometry("700x700")
     
 frame_conexao = ctk.CTkFrame(janela)
 frame_conexao.pack(fill="x", padx=12, pady=(12, 6))
