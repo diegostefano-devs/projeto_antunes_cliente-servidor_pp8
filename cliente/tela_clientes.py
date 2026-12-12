@@ -1,8 +1,8 @@
 import customtkinter as ctk
+from cliente import comunicacao
 
 ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("green")
-
 
 def escrever_saida(texto):
     caixa_saida.delete("1.0", "end")
@@ -10,10 +10,18 @@ def escrever_saida(texto):
     caixa_saida.see("end")
 
 def ao_clicar_conectar():
-    ip = entrada_ip.get()
-    porta = entrada_porta.get()
-    escrever_saida(f"Tentando conectar em {ip}:{porta}...")
+    ip = entrada_ip.get().strip() or "127.0.0.1"
+    porta_texto = entrada_porta.get().strip() or "5000"
 
+    try:
+        porta = int(porta_texto)
+    except ValueError:
+        escrever_saida("Porta inválida. Digite um número, ex: 5000.")
+        return
+
+    ok, mensagem = comunicacao.conectar(ip, porta)
+    escrever_saida(mensagem)
+    
 def ao_clicar_listar():
     aba_atual = abas.get()
     escrever_saida(f"Enviando pedido: listar ({aba_atual})...")
