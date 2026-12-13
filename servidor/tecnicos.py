@@ -1,14 +1,19 @@
 from mysql.connector import Error, IntegrityError
 from conexao import conectar
 
-
-def cadastrar(cpf, nome, telefone):
+def validar_pessoa(cpf, telefone):
     cpf = str(cpf).replace(".", "").replace("-", "").strip()
     if not cpf.isdigit() or len(cpf) != 11:
         raise ValueError("CPF deve ter 11 números.")
-
+    
     if not telefone.isdigit() or len(telefone) != 11:
         raise ValueError("Telefone deve ter 11 números.")
+
+    return cpf, telefone
+
+def cadastrar(cpf, nome, telefone):
+
+    cpf, telefone = (validar_pessoa)
 
     con = conectar()
     cursor = con.cursor()
@@ -68,6 +73,9 @@ def atualizar(id_tecnico, cpf, nome, telefone):
     finally:
         cursor.close()
         con.close()
+
+    cpf, telefone = (validar_pessoa)
+
 
 
 def excluir(id_tecnico):
