@@ -57,6 +57,8 @@ def listar():
 
 
 def atualizar(id_tecnico, cpf, nome, telefone):
+    cpf, telefone = (validar_pessoa)
+
     con = conectar()
     cursor = con.cursor()
     sql = "UPDATE tecnicos SET cpf = %s, nome = %s, telefone = %s WHERE id = %s"
@@ -74,7 +76,6 @@ def atualizar(id_tecnico, cpf, nome, telefone):
         cursor.close()
         con.close()
 
-    cpf, telefone = (validar_pessoa)
 
 
 

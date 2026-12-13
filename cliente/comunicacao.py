@@ -113,8 +113,8 @@ def cadastrar_peca(nome, categoria, estado, quantidade, preco):
         "nome": nome,
         "categoria": categoria,
         "estado": estado,
-        "quantidade": int(quantidade),
-        "preco": float(preco.replace(",", ".")),
+        "quantidade": quantidade,
+        "preco": preco.replace(",", "."),
     }
     return enviar("cadastrar_peca", dados)
 
@@ -125,8 +125,8 @@ def atualizar_peca(id_peca, nome, categoria, estado, quantidade, preco):
         "nome": nome,
         "categoria": categoria,
         "estado": estado,
-        "quantidade": int(quantidade),
-        "preco": float(preco.replace(",", ".")),
+        "quantidade": quantidade,
+        "preco": preco.replace(",", "."),
     }
     return enviar("atualizar_peca", dados)
 
