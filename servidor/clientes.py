@@ -3,6 +3,13 @@ from conexao import conectar
 
 
 def cadastrar(cpf, nome, telefone):
+    cpf = str(cpf).replace(".", "").replace("-", "").strip()
+    if not cpf.isdigit() or len(cpf) != 11:
+        raise ValueError("CPF deve ter 11 números.")
+
+    if not telefone.isdigit() or len(telefone) != 11:
+        raise ValueError("Telefone deve ter 11 números.")
+    
     con = conectar()
     cursor = con.cursor()
     sql = "INSERT INTO clientes (cpf, nome, telefone) VALUES (%s, %s, %s)"
