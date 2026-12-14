@@ -13,7 +13,7 @@ def validar_pessoa(cpf, telefone):
 
 def cadastrar(cpf, nome, telefone):
 
-    cpf, telefone = (validar_pessoa)
+    cpf, telefone = validar_pessoa(cpf, telefone)
 
     con = conectar()
     cursor = con.cursor()
@@ -57,7 +57,7 @@ def listar():
 
 
 def atualizar(id_tecnico, cpf, nome, telefone):
-    cpf, telefone = (validar_pessoa)
+    cpf, telefone = validar_pessoa(cpf, telefone)
 
     con = conectar()
     cursor = con.cursor()
